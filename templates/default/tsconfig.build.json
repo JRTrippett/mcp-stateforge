@@ -1,0 +1,15 @@
+{
+    "extends": "./tsconfig.json",
+    "compilerOptions": {
+        // `rootDir: src` keeps the entry point at `dist/index.js` rather than
+        // `dist/src/index.js`, which is what `npm start` and the Dockerfile expect.
+        "rootDir": "src",
+        "outDir": "dist",
+        "noEmit": false,
+        "declaration": false,
+        "sourceMap": true
+    },
+    // Tests never ship. `api/mcp.ts` is compiled by the serverless platform's
+    // own builder from source, so it stays out of dist too.
+    "include": ["src/**/*.ts"]
+}

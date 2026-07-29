@@ -1,0 +1,25 @@
+{
+    "$schema": "https://openapi.vercel.sh/vercel.json",
+    "buildCommand": "npm run build",
+    "installCommand": "npm install",
+    "functions": {
+        "api/mcp.ts": {
+            "runtime": "nodejs22.x",
+            "memory": 512,
+            "maxDuration": 30
+        }
+    },
+    "rewrites": [{ "source": "/mcp", "destination": "/api/mcp" }],
+    "headers": [
+        {
+            "source": "/mcp",
+            "headers": [
+                { "key": "Cache-Control", "value": "no-store" },
+                {
+                    "key": "Access-Control-Allow-Headers",
+                    "value": "content-type, authorization, mcp-protocol-version, mcp-method, mcp-name"
+                }
+            ]
+        }
+    ]
+}

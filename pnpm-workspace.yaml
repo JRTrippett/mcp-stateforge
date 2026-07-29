@@ -1,0 +1,8 @@
+# Only `packages/*` is a workspace member.
+#
+# `templates/default` is deliberately NOT a workspace package: it is a template
+# that gets copied verbatim into a user's new project. If pnpm linked it here,
+# its dependencies would resolve against this repo's node_modules and the
+# scaffolded copy would break the moment it left the monorepo.
+packages:
+    - 'packages/*'

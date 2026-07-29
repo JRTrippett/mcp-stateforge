@@ -1,0 +1,25 @@
+{
+    "$schema": "https://json.schemastore.org/tsconfig",
+    "compilerOptions": {
+        "target": "ES2023",
+        "lib": ["ES2023", "DOM"],
+        "module": "NodeNext",
+        "moduleResolution": "NodeNext",
+        "types": ["node"],
+
+        "strict": true,
+        "noUncheckedIndexedAccess": true,
+        "noImplicitOverride": true,
+        "noFallthroughCasesInSwitch": true,
+        "verbatimModuleSyntax": true,
+        "isolatedModules": true,
+        "skipLibCheck": true,
+        "forceConsistentCasingInFileNames": true,
+
+        // This config exists to type-check everything, including tests and the
+        // serverless entry. `tsconfig.build.json` is what actually emits.
+        "noEmit": true
+    },
+    "include": ["src/**/*.ts", "api/**/*.ts", "test/**/*.ts"],
+    "exclude": ["node_modules", "dist"]
+}

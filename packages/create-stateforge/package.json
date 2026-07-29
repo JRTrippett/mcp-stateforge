@@ -1,0 +1,22 @@
+{
+    "name": "create-stateforge",
+    "version": "0.1.0",
+    "description": "Scaffold a stateless MCP server (spec 2026-07-28) with a StateStore, a visual inspector, and deploy configs",
+    "license": "MIT",
+    "type": "module",
+    "bin": { "create-stateforge": "bin/create-stateforge.js" },
+    "engines": { "node": ">=20.11.0" },
+    "files": ["bin", "dist", "template", "README.md"],
+    "keywords": ["mcp", "model-context-protocol", "stateless", "scaffold", "cli"],
+    "scripts": {
+        "build": "rimraf dist template && tsc -p tsconfig.json && node scripts/copy-template.js",
+        "typecheck": "tsc -p tsconfig.json --noEmit",
+        "dev": "tsx src/dev.ts"
+    },
+    "devDependencies": {
+        "@types/node": "^22.10.0",
+        "rimraf": "^6.0.1",
+        "tsx": "^4.19.2",
+        "typescript": "^5.9.2"
+    }
+}

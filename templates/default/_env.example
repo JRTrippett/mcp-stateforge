@@ -1,0 +1,29 @@
+# ---------------------------------------------------------------- server
+PORT=3000
+# Loopback by default. Containers need 0.0.0.0 — set ALLOWED_HOSTS too, or the
+# Host-header check that protects against DNS rebinding has nothing to allow.
+HOST=127.0.0.1
+# ALLOWED_HOSTS=my-server.example.com
+
+MCP_SERVER_NAME={{projectName}}
+MCP_SERVER_VERSION=0.1.0
+
+# ----------------------------------------------------------------- state
+# memory: single process, resets on restart. Fine for local development.
+# redis:  shared across instances. Required on serverless and behind a load balancer.
+STATEFORGE_STORE=memory
+REDIS_URL=redis://127.0.0.1:6379
+REDIS_KEY_PREFIX=stateforge:
+
+# How long a state handle stays resolvable, in milliseconds (default 1 hour).
+STATEFORGE_STATE_TTL_MS=3600000
+
+# HMAC key for multi-round-trip `requestState` (the checkout confirmation).
+# Must be >= 32 characters and identical on every instance. Required in production.
+# Generate one: node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+# STATEFORGE_REQUEST_STATE_KEY=
+
+# -------------------------------------------------------------- inspector
+# Serves raw state and unauthenticated tool calls at /inspector.
+# Defaults to on in development, off when NODE_ENV=production.
+STATEFORGE_INSPECTOR=true
