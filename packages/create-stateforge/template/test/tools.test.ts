@@ -23,7 +23,7 @@ import { registerCartTools, type CheckoutState } from '../src/tools/cart.js';
  * `_meta` envelope on every call instead of an `initialize` handshake.
  */
 
-const PROTOCOL_VERSION = '{{mcpProtocolVersion}}';
+const PROTOCOL_VERSION = '2026-07-28';
 
 let store: MemoryStateStore;
 let handler: McpHttpHandler;

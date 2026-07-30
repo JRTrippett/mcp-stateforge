@@ -1,6 +1,6 @@
 {
     "name": "create-stateforge",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "Scaffold a stateless MCP server (spec 2026-07-28) with a StateStore, a visual inspector, and deploy configs",
     "license": "MIT",
     "type": "module",

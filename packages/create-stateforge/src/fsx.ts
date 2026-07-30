@@ -23,7 +23,14 @@ export async function copyTemplate(from: string, to: string): Promise<string[]> 
     await mkdir(to, { recursive: true });
     await cp(from, to, {
         recursive: true,
-        filter: source => !/(^|[\\/])(node_modules|dist|\.git|\.vercel|.*\.tsbuildinfo)([\\/]|$)/.test(source)
+        // IMPORTANT: test the path *relative to the template root*, not the
+        // absolute path. A published package installed via npx lives inside a
+        // real node_modules folder, so testing the absolute path here would
+        // exclude every single file in the template, silently.
+        filter: source => {
+            const rel = relative(from, source);
+            return !/(^|[\\/])(node_modules|dist|\.git|\.vercel|.*\.tsbuildinfo)([\\/]|$)/.test(rel);
+        }
     });
 
     const written: string[] = [];
