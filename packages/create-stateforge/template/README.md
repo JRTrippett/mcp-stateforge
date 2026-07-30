@@ -1,6 +1,6 @@
 # {{projectName}}
 
-A stateless MCP server built on the **{{mcpProtocolVersion}}** specification, scaffolded by [MCP StateForge](https://github.com/your-org/mcp-stateforge).
+A stateless MCP server built on the **{{mcpProtocolVersion}}** specification, scaffolded by [MCP StateForge](https://github.com/JRTrippett/mcp-stateforge).
 
 It ships a working multi-turn example (a shopping cart), a pluggable `StateStore`, a visual inspector for debugging, and deploy configs for Vercel and Docker.
 

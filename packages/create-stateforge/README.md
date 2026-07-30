@@ -30,6 +30,6 @@ Prompts are skipped automatically when stdin is not a TTY, so this runs unattend
 
 Zero runtime dependencies.
 
-See the [project README](https://github.com/your-org/mcp-stateforge) for what the generated server contains and why it is shaped that way.
+See the [project README](https://github.com/JRTrippett/mcp-stateforge) for what the generated server contains and why it is shaped that way.
 
 MIT licensed.
