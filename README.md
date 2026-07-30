@@ -1,5 +1,7 @@
 # MCP StateForge
 
+![StateForge demo](docs/demo.gif)
+
 Build, debug, and deploy stateless MCP servers against the **2026-07-28** specification.
 
 ``` bash
